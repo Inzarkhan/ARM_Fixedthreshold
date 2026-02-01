@@ -1,0 +1,17 @@
+warn: The `get_runtime_isa` function is deprecated. Please migrate away from using this function.
+usage: fs_bigLITTLEsaid.py [-h] [--restore-from RESTORE_FROM] [--dtb DTB]
+                           --kernel KERNEL [--root ROOT]
+                           [--machine-type {RealView,VExpress_EMM,VExpress_EMM64,VExpress_GEM5_Base,VExpress_GEM5_Foundation,VExpress_GEM5_V1,VExpress_GEM5_V1_Base,VExpress_GEM5_V1_HDLcd,VExpress_GEM5_V2,VExpress_GEM5_V2_Base,VExpress_GEM5_V2_HDLcd,VExpress_GEM5}]
+                           [--disk DISK] [--bootscript BOOTSCRIPT]
+                           [--cpu-type {atomic,timing,exynos,dvfs-timing,dvfs-atomic}]
+                           [--kernel-init KERNEL_INIT] [--big-cpus BIG_CPUS]
+                           [--little-cpus LITTLE_CPUS] [--caches]
+                           [--last-cache-level LAST_CACHE_LEVEL]
+                           [--big-cpu-clock BIG_CPU_CLOCK]
+                           [--little-cpu-clock LITTLE_CPU_CLOCK]
+                           [--sim-quantum SIM_QUANTUM] [--mem-size MEM_SIZE]
+                           [--kernel-cmd KERNEL_CMD] [--bootloader BOOTLOADER]
+                           [--kvm-userspace-gic] [-P PARAM] [--vio-9p]
+                           [--dtb-gen] [--power-models]
+                           [--stat-freq STAT_FREQ] [--example-power] [--pmus]
+fs_bigLITTLEsaid.py: error: unrecognized arguments: stat-freq=1E-3

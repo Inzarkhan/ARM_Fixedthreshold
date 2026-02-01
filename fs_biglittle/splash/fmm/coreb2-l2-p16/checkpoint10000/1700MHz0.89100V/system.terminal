@@ -1,0 +1,273 @@
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 4.14.0+ (root@c84b8fb6e283) (gcc version 5.4.0 20160609 (Ubuntu/Linaro 5.4.0-6ubuntu1~16.04.9)) #1 SMP PREEMPT Mon Apr 9 06:54:00 UTC 2018
+[    0.000000] Boot CPU: AArch64 Processor [410fd070]
+[    0.000000] Machine model: V2P-AARCH64
+[    0.000000] earlycon: pl11 at MMIO 0x000000001c090000 (options '')
+[    0.000000] bootconsole [pl11] enabled
+[    0.000000] Memory limited to 2048MB
+[    0.000000] cma: Reserved 16 MiB at 0x00000000ff000000
+[    0.000000] On node 0 totalpages: 524288
+[    0.000000]   DMA zone: 8192 pages used for memmap
+[    0.000000]   DMA zone: 0 pages reserved
+[    0.000000]   DMA zone: 524288 pages, LIFO batch:31
+[    0.000000] random: fast init done
+[    0.000000] percpu: Embedded 21 pages/cpu @ffffffc07ef9b000 s45464 r8192 d32360 u86016
+[    0.000000] pcpu-alloc: s45464 r8192 d32360 u86016 alloc=21*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: enabling workaround for ARM erratum 832075
+[    0.000000] CPU features: enabling workaround for ARM erratum 834220
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 516096
+[    0.000000] Kernel command line: earlyprintk earlycon=pl011,0x1c090000 console=ttyAMA0 lpj=19988480 norandmaps loglevel=8 mem=2GB root=/dev/vda1 rw init=/sbin/init vmalloc=768MB
+[    0.000000] log_buf_len individual max cpu contribution: 4096 bytes
+[    0.000000] log_buf_len total cpu_extra contributions: 12288 bytes
+[    0.000000] log_buf_len min size: 16384 bytes
+[    0.000000] log_buf_len: 32768 bytes
+[    0.000000] early log buf free: 14744(89%)
+[    0.000000] PID hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes)
+[    0.000000] Memory: 2035116K/2097152K available (6014K kernel code, 470K rwdata, 2052K rodata, 384K init, 261K bss, 45652K reserved, 16384K cma-reserved)
+[    0.000000] Virtual kernel memory layout:
+[    0.000000]     modules : 0xffffff8000000000 - 0xffffff8008000000   (   128 MB)
+[    0.000000]     vmalloc : 0xffffff8008000000 - 0xffffffbebfff0000   (   250 GB)
+[    0.000000]       .text : 0xffffff8008080000 - 0xffffff8008660000   (  6016 KB)
+[    0.000000]     .rodata : 0xffffff8008660000 - 0xffffff8008870000   (  2112 KB)
+[    0.000000]       .init : 0xffffff8008870000 - 0xffffff80088d0000   (   384 KB)
+[    0.000000]       .data : 0xffffff80088d0000 - 0xffffff8008945808   (   471 KB)
+[    0.000000]        .bss : 0xffffff8008945808 - 0xffffff8008986ed8   (   262 KB)
+[    0.000000]     fixed   : 0xffffffbefe7fd000 - 0xffffffbefec00000   (  4108 KB)
+[    0.000000]     PCI I/O : 0xffffffbefee00000 - 0xffffffbeffe00000   (    16 MB)
+[    0.000000]     vmemmap : 0xffffffbf00000000 - 0xffffffc000000000   (     4 GB maximum)
+[    0.000000]               0xffffffbf00000000 - 0xffffffbf02000000   (    32 MB actual)
+[    0.000000]     memory  : 0xffffffc000000000 - 0xffffffc080000000   (  2048 MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] Preemptible hierarchical RCU implementation.
+[    0.000000] 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=4.
+[    0.000000] 	Tasks RCU enabled.
+[    0.000000] RCU: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] arch_timer: WARNING: Invalid trigger for IRQ3, assuming level low
+[    0.000000] arch_timer: WARNING: Please fix your firmware
+[    0.000000] arch_timer: cp15 timer(s) running at 25.16MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5cdd39714, max_idle_ns: 440795202620 ns
+[    0.000001] sched_clock: 56 bits at 25MHz, resolution 39ns, wraps every 4398046511084ns
+[    0.000137] Console: colour dummy device 80x25
+[    0.000183] Calibrating delay loop (skipped) preset value.. 9994.24 BogoMIPS (lpj=19988480)
+[    0.000260] pid_max: default: 32768 minimum: 301
+[    0.000339] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.000403] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.015767] ASID allocator initialised with 256 entries
+[    0.023766] Hierarchical SRCU implementation.
+[    0.039786] smp: Bringing up secondary CPUs ...
+[    0.067837] Detected PIPT I-cache on CPU1
+[    0.067858] CPU1: Booted secondary processor [410fd070]
+[    0.095908] Detected PIPT I-cache on CPU2
+[    0.095948] CPU2: Booted secondary processor [410fd070]
+[    0.123974] Detected PIPT I-cache on CPU3
+[    0.124001] CPU3: Booted secondary processor [410fd070]
+[    0.124072] smp: Brought up 1 node, 4 CPUs
+[    0.124353] SMP: Total of 4 processors activated.
+[    0.124398] CPU features: detected feature: Privileged Access Never
+[    0.124455] CPU features: detected feature: User Access Override
+[    0.124510] CPU features: detected feature: 32-bit EL0 Support
+[    0.124666] CPU: All CPU(s) started at EL2
+[    0.124713] alternatives: patching kernel code
+[    0.125507] devtmpfs: initialized
+[    0.126456] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.126547] futex hash table entries: 1024 (order: 5, 131072 bytes)
+[    0.128468] NET: Registered protocol family 16
+[    0.164047] cpuidle: using governor menu
+[    0.164214] vdso: 2 pages (1 code @ ffffff8008666000, 1 data @ ffffff80088d4000)
+[    0.164285] hw-breakpoint: found 16 breakpoint and 16 watchpoint registers.
+[    0.164855] DMA: preallocated 256 KiB pool for atomic allocations
+[    0.164911] Serial: AMBA PL011 UART driver
+[    0.165023] irq: type mismatch, failed to map hwirq-30 for /interrupt-controller@2c001000!
+[    0.165539] 1c090000.uart: ttyAMA0 at MMIO 0x1c090000 (irq = 8, base_baud = 0) is a PL011 rev3
+[    0.165623] console [ttyAMA0] enabled
+[    0.165623] console [ttyAMA0] enabled
+[    0.165680] bootconsole [pl11] disabled
+[    0.165680] bootconsole [pl11] disabled
+[    0.170931] HugeTLB registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.171393] vgaarb: loaded
+[    0.171523] SCSI subsystem initialized
+[    0.171629] libata version 3.00 loaded.
+[    0.171735] usbcore: registered new interface driver usbfs
+[    0.171789] usbcore: registered new interface driver hub
+[    0.171846] usbcore: registered new device driver usb
+[    0.171915] pps_core: LinuxPPS API ver. 1 registered
+[    0.171949] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.172010] PTP clock support registered
+[    0.172636] clocksource: Switched to clocksource arch_sys_counter
+[    0.176891] NET: Registered protocol family 2
+[    0.177103] TCP established hash table entries: 16384 (order: 5, 131072 bytes)
+[    0.177214] TCP bind hash table entries: 16384 (order: 6, 262144 bytes)
+[    0.177401] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.177484] UDP hash table entries: 1024 (order: 3, 32768 bytes)
+[    0.177555] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes)
+[    0.177686] NET: Registered protocol family 1
+[    0.177869] RPC: Registered named UNIX socket transport module.
+[    0.177907] RPC: Registered udp transport module.
+[    0.177937] RPC: Registered tcp transport module.
+[    0.177967] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.178009] PCI: CLS 0 bytes, default 128
+[    0.178416] kvm [1]: 16-bit VMID
+[    0.178441] kvm [1]: IDMAP page: 8064c000
+[    0.178468] kvm [1]: HYP VA range: 4000000000:7fffffffff
+[    0.178668] kvm [1]: vgic-v2@2c004000
+[    0.178762] kvm [1]: vgic interrupt IRQ1
+[    0.178790] kvm [1]: Invalid trigger for IRQ4, assuming level low
+[    0.178833] kvm [1]: virtual timer IRQ4
+[    0.178928] kvm [1]: Hyp mode initialized successfully
+[    0.179487] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[    0.182563] fuse init (API version 7.26)
+[    0.183172] io scheduler noop registered
+[    0.183292] io scheduler cfq registered (default)
+[    0.183325] io scheduler mq-deadline registered
+[    0.183355] io scheduler kyber registered
+[    0.183455] atomic64_test: passed
+[    0.183861] OF: PCI: host bridge /pci ranges:
+[    0.183894] OF: PCI:   No bus range found for /pci, using [bus 00-ff]
+[    0.183940] OF: PCI:    IO 0x2f000000..0x2f00ffff -> 0x00000000
+[    0.183981] OF: PCI:   MEM 0x40000000..0x7fffffff -> 0x40000000
+[    0.184037] pci-host-generic 30000000.pci: ECAM at [mem 0x30000000-0x3fffffff] for [bus 00-ff]
+[    0.184142] pci-host-generic 30000000.pci: PCI host bridge to bus 0000:00
+[    0.184187] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.184223] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.184263] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
+[    0.184307] pci_bus 0000:00: scanning bus
+[    0.184342] pci 0000:00:01.0: [1af4:1000] type 00 class 0xff0000
+[    0.184410] pci 0000:00:01.0: reg 0x10: [io  0x0000-0x001f]
+[    0.184458] pci 0000:00:01.0: reg 0x30: [mem 0x00000000-0x000007ff pref]
+[    0.184574] pci_bus 0000:00: fixups for bus
+[    0.184604] pci_bus 0000:00: bus scan returning with max=00
+[    0.184645] pci 0000:00:01.0: BAR 6: assigned [mem 0x40000000-0x400007ff pref]
+[    0.184691] pci 0000:00:01.0: BAR 0: assigned [io  0x1000-0x101f]
+[    0.184907] virtio-pci 0000:00:01.0: assign IRQ: got 10
+[    0.184947] virtio-pci 0000:00:01.0: enabling device (0000 -> 0001)
+[    0.184989] virtio-pci 0000:00:01.0: virtio_pci: leaving for legacy driver
+[    0.185035] virtio-pci 0000:00:01.0: enabling bus mastering
+[    0.186801] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.187685]  vda: vda1
+[    0.188520] libphy: Fixed MDIO Bus: probed
+[    0.188550] e1000: Intel(R) PRO/1000 Network Driver - version 7.3.21-k8-NAPI
+[    0.188594] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.188653] e1000e: Intel(R) PRO/1000 Network Driver - 3.2.6-k
+[    0.188690] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    0.188750] igb: Intel(R) Gigabit Ethernet Network Driver - version 5.4.0-k
+[    0.188794] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    0.188850] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver - version 5.1.0-k
+[    0.188898] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[    0.189064] ixgbevf: Intel(R) 10 Gigabit PCI Express Virtual Function Network Driver - version 4.1.0-k
+[    0.189121] ixgbevf: Copyright (c) 2009 - 2015 Intel Corporation.
+[    0.189227] i40e: Intel(R) Ethernet Connection XL710 Network Driver - version 2.1.14-k
+[    0.189277] i40e: Copyright (c) 2013 - 2014 Intel Corporation.
+[    0.189391] ixgb: Intel(R) PRO/10GbE Network Driver - version 1.0.135-k2-NAPI
+[    0.189437] ixgb: Copyright (c) 1999-2008 Intel Corporation.
+[    0.189493] i40evf: Intel(R) 40-10 Gigabit Virtual Function Network Driver - version 3.0.0-k
+[    0.189545] Copyright (c) 2013 - 2015 Intel Corporation.
+[    0.189779] usbcore: registered new interface driver usb-storage
+[    0.190086] mousedev: PS/2 mouse device common for all mice
+[    0.190211] IR NEC protocol handler initialized
+[    0.190242] IR RC5(x/sz) protocol handler initialized
+[    0.190274] IR RC6 protocol handler initialized
+[    0.190304] IR JVC protocol handler initialized
+[    0.190334] IR Sony protocol handler initialized
+[    0.190364] IR SANYO protocol handler initialized
+[    0.190395] IR Sharp protocol handler initialized
+[    0.190426] IR MCE Keyboard/mouse protocol handler initialized
+[    0.190462] IR XMP protocol handler initialized
+[    0.190536] gem5_energy_ctrl_mc: gem5_mc_init: No energy controller found
+[    0.190869] usbcore: registered new interface driver usbhid
+[    0.190906] usbhid: USB HID core driver
+[    0.190997] NET: Registered protocol family 17
+[    0.292501] input: AT Raw Set 2 keyboard as /devices/platform/1c060000.kmi/serio0/input/input0
+[    0.704555] input: PS/2 Generic Mouse as /devices/platform/1c070000.kmi/serio1/input/input2
+[    0.704869] EXT4-fs (vda1): couldn't mount as ext3 due to feature incompatibilities
+[    0.706114] EXT4-fs (vda1): mounted filesystem without journal. Opts: (null)
+[    0.706171] VFS: Mounted root (ext4 filesystem) on device 254:1.
+[    0.707102] devtmpfs: mounted
+[    0.707195] Freeing unused kernel memory: 384K
+INIT: version 2.88 booting
+Starting udev
+[    0.777906] udevd[696]: starting version 182
+[    0.823890] attempt to access beyond end of device
+[    0.823931] unknown-block(254,0): rw=0, want=2096647, limit=2096640
+[    0.823976] attempt to access beyond end of device
+[    0.824009] unknown-block(254,0): rw=0, want=2096647, limit=2096640
+[    0.824052] Buffer I/O error on dev vda1, logical block 262072, async page read
+[    0.824164] attempt to access beyond end of device
+[    0.824201] unknown-block(254,0): rw=0, want=2096647, limit=2096640
+[    0.824242] Buffer I/O error on dev vda1, logical block 262072, async page read
+[    0.874052] EXT4-fs (vda1): re-mounted. Opts: block_validity,delalloc,barrier,user_xattr
+Starting Bootlog daemon: bootlogd.
+Populating dev cache
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.conf.all.rp_filter = 1
+hwclock: can't open '/dev/misc/rtc': No such file or directory
+Mon Jan 27 08:00:00 UTC 2014
+hwclock: can't open '/dev/misc/rtc': No such file or directory
+INIT: Entering runlevel: 5
+Configuring network interfaces... ifconfig: SIOCGIFFLAGS: No such device
+Starting rpcbind daemon...rpcbind: cannot create socket for udp6
+rpcbind: cannot create socket for tcp6
+done.
+rpcbind: cannot get uid of '': Success
+creating NFS state directory: done
+starting statd: done
+Starting auto-serial-console: done
+Stopping Bootlog daemon: [    1.220947] FMM[1059]: syscall 403
+[    1.220977] Code: 4038e8bd bd45f040 b580bf00 df004667 (b580bd80) 
+[    1.221018] CPU: 0 PID: 1059 Comm: FMM Not tainted 4.14.0+ #1
+[    1.221054] Hardware name: V2P-AARCH64 (DT)
+[    1.221083] task: ffffffc07b88c100 task.stack: ffffff800a198000
+[    1.221121] PC is at 0x1db66
+[    1.221142] LR is at 0x31521
+[    1.221164] pc : [<000000000001db66>] lr : [<0000000000031521>] pstate: 60070030
+[    1.221209] sp : 00000000fffefc28
+[    1.221233] x12: 0000000000000193 
+[    1.221259] x11: 0000000000000000 x10: 0000000000000000 
+[    1.221297] x9 : 0000000000000000 x8 : 000000000008d010 
+[    1.221335] x7 : 0000000000000193 x6 : 00000000fffefc58 
+[    1.221374] x5 : 000000000008d9f4 x4 : 0000000000000005 
+[    1.221412] x3 : 0000000000000000 x2 : 0000000000000000 
+[    1.221450] x1 : 00000000fffefc58 x0 : 0000000000000005 
+bootlogd.
+
+INIT: no more processes left in this runlevel
+Starting gem5 init... reading run script file.
+Lets start the benchmark splash ocean with 16 processes!!!
+[    1.233677] FMM[1067]: syscall 403
+[    1.233711] Code: 4038e8bd bd45f040 b580bf00 df004667 (b580bd80) 
+[    1.233753] CPU: 2 PID: 1067 Comm: FMM Not tainted 4.14.0+ #1
+[    1.233790] Hardware name: V2P-AARCH64 (DT)
+[    1.233820] task: ffffffc07be86800 task.stack: ffffff800a1a8000
+[    1.233859] PC is at 0x1db66
+[    1.233881] LR is at 0x31521
+[    1.233903] pc : [<000000000001db66>] lr : [<0000000000031521>] pstate: 60070030
+[    1.233949] sp : 00000000fffefc28
+[    1.233973] x12: 0000000000000193 
+[    1.233999] x11: 0000000000000000 x10: 0000000000000000 
+[    1.234038] x9 : 0000000000000000 x8 : 000000000008d010 
+[    1.234077] x7 : 0000000000000193 x6 : 00000000fffefc58 
+[    1.234115] x5 : 000000000008d9f4 x4 : 0000000000000005 
+[    1.234154] x3 : 0000000000000000 x2 : 0000000000000000 
+[    1.234192] x1 : 00000000fffefc58 x0 : 0000000000000005 
+Creating a two cluster, non uniform distribution for 16384 particles
+Starting FMM with 16 processors
+Finished FMM
+                                   PROCESS STATISTICS
+             Track        Tree        List        Part        Pass       Inter        Bar        Intra       Other
+ Proc        Time         Time        Time        Time        Time       Time         Time       Time        Time
+    0            0           0           0           0           0           0           0           0           0
+
+                                   TIMING INFORMATION
+Start time                        :       1390809600
+Initialization finish time        :       1390809600
+Overall finish time               :       1390809600
+Total time with initialization    :                0
+Total time without initialization :                0
+
+Total time for steps 3 to 5 :            0
+
+Workload completed successfully

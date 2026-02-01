@@ -1,0 +1,9 @@
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 23.0.1.0
+gem5 compiled Sep 16 2023 10:56:28
+gem5 started Feb 26 2024 13:57:30
+gem5 executing on said-Precision-3660, pid 481714
+command line: ./build/ARM/gem5.opt --outdir fs_biglittle/splash/barnes/coreb3-l3-p16/1200MHz0.77100V --dot-dvfs-config=dvfs-config.dot --redirect-stdout --redirect-stderr configs/example/arm/fs_bigLITTLEsaid.py --dtb=/home/said/GEM5/ARM/gem5/fs_images/binaries/armv8_gem5_v1_big_little_2_2.dtb --caches --bootloader=/home/said/GEM5/ARM/gem5/fs_images/binaries/boot_emm.arm64 --kernel=/home/said/GEM5/ARM/gem5/fs_images/binaries/vmlinux.vexpress_gem5_v1_64 --disk=/home/said/GEM5/ARM/gem5/fs_images/disks/linaro-minimal-aarch64.img --bootscript=/home/said/GEM5/ARM/gem5/util/dist/test/simple_bootscript.rcS --pmus --example-power --big-cpus=3 --little-cpus=3 stat-freq=1E-3
+

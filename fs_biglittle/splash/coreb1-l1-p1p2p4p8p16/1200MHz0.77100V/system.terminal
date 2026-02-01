@@ -1,0 +1,523 @@
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 4.14.0+ (root@c84b8fb6e283) (gcc version 5.4.0 20160609 (Ubuntu/Linaro 5.4.0-6ubuntu1~16.04.9)) #1 SMP PREEMPT Mon Apr 9 06:54:00 UTC 2018
+[    0.000000] Boot CPU: AArch64 Processor [410fd070]
+[    0.000000] Machine model: V2P-AARCH64
+[    0.000000] earlycon: pl11 at MMIO 0x000000001c090000 (options '')
+[    0.000000] bootconsole [pl11] enabled
+[    0.000000] Memory limited to 2048MB
+[    0.000000] cma: Reserved 16 MiB at 0x00000000ff000000
+[    0.000000] On node 0 totalpages: 524288
+[    0.000000]   DMA zone: 8192 pages used for memmap
+[    0.000000]   DMA zone: 0 pages reserved
+[    0.000000]   DMA zone: 524288 pages, LIFO batch:31
+[    0.000000] random: fast init done
+[    0.000000] percpu: Embedded 21 pages/cpu @ffffffc07ef9b000 s45464 r8192 d32360 u86016
+[    0.000000] pcpu-alloc: s45464 r8192 d32360 u86016 alloc=21*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: enabling workaround for ARM erratum 832075
+[    0.000000] CPU features: enabling workaround for ARM erratum 834220
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 516096
+[    0.000000] Kernel command line: earlyprintk earlycon=pl011,0x1c090000 console=ttyAMA0 lpj=19988480 norandmaps loglevel=8 mem=2GB root=/dev/vda1 rw init=/sbin/init vmalloc=768MB
+[    0.000000] log_buf_len individual max cpu contribution: 4096 bytes
+[    0.000000] log_buf_len total cpu_extra contributions: 12288 bytes
+[    0.000000] log_buf_len min size: 16384 bytes
+[    0.000000] log_buf_len: 32768 bytes
+[    0.000000] early log buf free: 14744(89%)
+[    0.000000] PID hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes)
+[    0.000000] Memory: 2035116K/2097152K available (6014K kernel code, 470K rwdata, 2052K rodata, 384K init, 261K bss, 45652K reserved, 16384K cma-reserved)
+[    0.000000] Virtual kernel memory layout:
+[    0.000000]     modules : 0xffffff8000000000 - 0xffffff8008000000   (   128 MB)
+[    0.000000]     vmalloc : 0xffffff8008000000 - 0xffffffbebfff0000   (   250 GB)
+[    0.000000]       .text : 0xffffff8008080000 - 0xffffff8008660000   (  6016 KB)
+[    0.000000]     .rodata : 0xffffff8008660000 - 0xffffff8008870000   (  2112 KB)
+[    0.000000]       .init : 0xffffff8008870000 - 0xffffff80088d0000   (   384 KB)
+[    0.000000]       .data : 0xffffff80088d0000 - 0xffffff8008945808   (   471 KB)
+[    0.000000]        .bss : 0xffffff8008945808 - 0xffffff8008986ed8   (   262 KB)
+[    0.000000]     fixed   : 0xffffffbefe7fd000 - 0xffffffbefec00000   (  4108 KB)
+[    0.000000]     PCI I/O : 0xffffffbefee00000 - 0xffffffbeffe00000   (    16 MB)
+[    0.000000]     vmemmap : 0xffffffbf00000000 - 0xffffffc000000000   (     4 GB maximum)
+[    0.000000]               0xffffffbf00000000 - 0xffffffbf02000000   (    32 MB actual)
+[    0.000000]     memory  : 0xffffffc000000000 - 0xffffffc080000000   (  2048 MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] Preemptible hierarchical RCU implementation.
+[    0.000000] 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=4.
+[    0.000000] 	Tasks RCU enabled.
+[    0.000000] RCU: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] arch_timer: WARNING: Invalid trigger for IRQ3, assuming level low
+[    0.000000] arch_timer: WARNING: Please fix your firmware
+[    0.000000] arch_timer: cp15 timer(s) running at 25.16MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5cdd39714, max_idle_ns: 440795202620 ns
+[    0.000002] sched_clock: 56 bits at 25MHz, resolution 39ns, wraps every 4398046511084ns
+[    0.000164] Console: colour dummy device 80x25
+[    0.000214] Calibrating delay loop (skipped) preset value.. 9994.24 BogoMIPS (lpj=19988480)
+[    0.000297] pid_max: default: 32768 minimum: 301
+[    0.000392] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.000461] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.015760] ASID allocator initialised with 256 entries
+[    0.023760] Hierarchical SRCU implementation.
+[    0.039788] smp: Bringing up secondary CPUs ...
+[    1.088784] CPU1: failed to come online
+[    1.088825] CPU1: failed in unknown state : 0x0
+[    2.145782] CPU2: failed to come online
+[    2.145823] CPU2: failed in unknown state : 0x0
+[    3.202784] CPU3: failed to come online
+[    3.202824] CPU3: failed in unknown state : 0x0
+[    3.202907] smp: Brought up 1 node, 1 CPU
+[    3.202948] SMP: Total of 1 processors activated.
+[    3.202996] CPU features: detected feature: Privileged Access Never
+[    3.203057] CPU features: detected feature: User Access Override
+[    3.203116] CPU features: detected feature: 32-bit EL0 Support
+[    3.203243] CPU: All CPU(s) started at EL2
+[    3.203290] alternatives: patching kernel code
+[    3.204210] devtmpfs: initialized
+[    3.205422] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    3.205520] futex hash table entries: 1024 (order: 5, 131072 bytes)
+[    3.206913] NET: Registered protocol family 16
+[    3.239482] cpuidle: using governor menu
+[    3.239690] vdso: 2 pages (1 code @ ffffff8008666000, 1 data @ ffffff80088d4000)
+[    3.239766] hw-breakpoint: found 16 breakpoint and 16 watchpoint registers.
+[    3.240355] DMA: preallocated 256 KiB pool for atomic allocations
+[    3.240416] Serial: AMBA PL011 UART driver
+[    3.240607] irq: type mismatch, failed to map hwirq-30 for /interrupt-controller@2c001000!
+[    3.241488] 1c090000.uart: ttyAMA0 at MMIO 0x1c090000 (irq = 8, base_baud = 0) is a PL011 rev3
+[    3.241580] console [ttyAMA0] enabled
+[    3.241580] console [ttyAMA0] enabled
+[    3.241641] bootconsole [pl11] disabled
+[    3.241641] bootconsole [pl11] disabled
+[    3.263236] HugeTLB registered 2.00 MiB page size, pre-allocated 0 pages
+[    3.271209] vgaarb: loaded
+[    3.271367] SCSI subsystem initialized
+[    3.274974] libata version 3.00 loaded.
+[    3.275108] usbcore: registered new interface driver usbfs
+[    3.275171] usbcore: registered new interface driver hub
+[    3.275236] usbcore: registered new device driver usb
+[    3.275319] pps_core: LinuxPPS API ver. 1 registered
+[    3.275355] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    3.275422] PTP clock support registered
+[    3.276373] clocksource: Switched to clocksource arch_sys_counter
+[    3.283004] NET: Registered protocol family 2
+[    3.283299] TCP established hash table entries: 16384 (order: 5, 131072 bytes)
+[    3.283437] TCP bind hash table entries: 16384 (order: 6, 262144 bytes)
+[    3.283653] TCP: Hash tables configured (established 16384 bind 16384)
+[    3.283746] UDP hash table entries: 1024 (order: 3, 32768 bytes)
+[    3.283825] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes)
+[    3.288386] NET: Registered protocol family 1
+[    3.296624] RPC: Registered named UNIX socket transport module.
+[    3.296665] RPC: Registered udp transport module.
+[    3.296698] RPC: Registered tcp transport module.
+[    3.296730] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    3.296775] PCI: CLS 0 bytes, default 128
+[    3.297142] kvm [1]: 16-bit VMID
+[    3.297169] kvm [1]: IDMAP page: 8064c000
+[    3.297199] kvm [1]: HYP VA range: 4000000000:7fffffffff
+[    3.297435] kvm [1]: vgic-v2@2c004000
+[    3.297511] kvm [1]: vgic interrupt IRQ1
+[    3.297542] kvm [1]: Invalid trigger for IRQ4, assuming level low
+[    3.297588] kvm [1]: virtual timer IRQ4
+[    3.297646] kvm [1]: Hyp mode initialized successfully
+[    3.299179] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[    3.308376] fuse init (API version 7.26)
+[    3.309787] io scheduler noop registered
+[    3.309942] io scheduler cfq registered (default)
+[    3.309978] io scheduler mq-deadline registered
+[    3.310011] io scheduler kyber registered
+[    3.310106] atomic64_test: passed
+[    3.310678] OF: PCI: host bridge /pci ranges:
+[    3.310714] OF: PCI:   No bus range found for /pci, using [bus 00-ff]
+[    3.310765] OF: PCI:    IO 0x2f000000..0x2f00ffff -> 0x00000000
+[    3.310810] OF: PCI:   MEM 0x40000000..0x7fffffff -> 0x40000000
+[    3.310874] pci-host-generic 30000000.pci: ECAM at [mem 0x30000000-0x3fffffff] for [bus 00-ff]
+[    3.310993] pci-host-generic 30000000.pci: PCI host bridge to bus 0000:00
+[    3.311042] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    3.311082] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    3.311125] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
+[    3.311172] pci_bus 0000:00: scanning bus
+[    3.311212] pci 0000:00:01.0: [1af4:1000] type 00 class 0xff0000
+[    3.311264] pci 0000:00:01.0: reg 0x10: [io  0x0000-0x001f]
+[    3.311319] pci 0000:00:01.0: reg 0x30: [mem 0x00000000-0x000007ff pref]
+[    3.311458] pci_bus 0000:00: fixups for bus
+[    3.311490] pci_bus 0000:00: bus scan returning with max=00
+[    3.311536] pci 0000:00:01.0: BAR 6: assigned [mem 0x40000000-0x400007ff pref]
+[    3.311586] pci 0000:00:01.0: BAR 0: assigned [io  0x1000-0x101f]
+[    3.311855] virtio-pci 0000:00:01.0: assign IRQ: got 10
+[    3.312517] virtio-pci 0000:00:01.0: enabling device (0000 -> 0001)
+[    3.312564] virtio-pci 0000:00:01.0: virtio_pci: leaving for legacy driver
+[    3.312613] virtio-pci 0000:00:01.0: enabling bus mastering
+[    3.315495] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    3.323811]  vda: vda1
+[    3.325691] libphy: Fixed MDIO Bus: probed
+[    3.325724] e1000: Intel(R) PRO/1000 Network Driver - version 7.3.21-k8-NAPI
+[    3.325771] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    3.325870] e1000e: Intel(R) PRO/1000 Network Driver - 3.2.6-k
+[    3.325911] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    3.326008] igb: Intel(R) Gigabit Ethernet Network Driver - version 5.4.0-k
+[    3.326056] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    3.326150] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver - version 5.1.0-k
+[    3.326202] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[    3.327147] ixgbevf: Intel(R) 10 Gigabit PCI Express Virtual Function Network Driver - version 4.1.0-k
+[    3.327208] ixgbevf: Copyright (c) 2009 - 2015 Intel Corporation.
+[    3.331356] i40e: Intel(R) Ethernet Connection XL710 Network Driver - version 2.1.14-k
+[    3.331410] i40e: Copyright (c) 2013 - 2014 Intel Corporation.
+[    3.335562] ixgb: Intel(R) PRO/10GbE Network Driver - version 1.0.135-k2-NAPI
+[    3.335611] ixgb: Copyright (c) 1999-2008 Intel Corporation.
+[    3.335677] i40evf: Intel(R) 40-10 Gigabit Virtual Function Network Driver - version 3.0.0-k
+[    3.335732] Copyright (c) 2013 - 2015 Intel Corporation.
+[    3.340105] usbcore: registered new interface driver usb-storage
+[    3.340810] mousedev: PS/2 mouse device common for all mice
+[    3.340957] IR NEC protocol handler initialized
+[    3.340991] IR RC5(x/sz) protocol handler initialized
+[    3.341026] IR RC6 protocol handler initialized
+[    3.341058] IR JVC protocol handler initialized
+[    3.341090] IR Sony protocol handler initialized
+[    3.341123] IR SANYO protocol handler initialized
+[    3.341156] IR Sharp protocol handler initialized
+[    3.341190] IR MCE Keyboard/mouse protocol handler initialized
+[    3.341229] IR XMP protocol handler initialized
+[    3.341316] gem5_energy_ctrl_mc: gem5_mc_init: No energy controller found
+[    3.341738] usbcore: registered new interface driver usbhid
+[    3.341778] usbhid: USB HID core driver
+[    3.342408] NET: Registered protocol family 17
+[    3.444014] input: AT Raw Set 2 keyboard as /devices/platform/1c060000.kmi/serio0/input/input0
+[    3.856077] input: PS/2 Generic Mouse as /devices/platform/1c070000.kmi/serio1/input/input2
+[    3.856525] EXT4-fs (vda1): couldn't mount as ext3 due to feature incompatibilities
+[    3.861980] EXT4-fs (vda1): mounted filesystem without journal. Opts: (null)
+[    3.862043] VFS: Mounted root (ext4 filesystem) on device 254:1.
+[    3.863096] devtmpfs: mounted
+[    3.863235] Freeing unused kernel memory: 384K
+INIT: version 2.88 booting
+Starting udev
+[    3.941671] udevd[688]: starting version 182
+[    4.050878] attempt to access beyond end of device
+[    4.050919] unknown-block(254,0): rw=0, want=2096647, limit=2096640
+[    4.050965] attempt to access beyond end of device
+[    4.051000] unknown-block(254,0): rw=0, want=2096647, limit=2096640
+[    4.051045] Buffer I/O error on dev vda1, logical block 262072, async page read
+[    4.051125] attempt to access beyond end of device
+[    4.051162] unknown-block(254,0): rw=0, want=2096647, limit=2096640
+[    4.051206] Buffer I/O error on dev vda1, logical block 262072, async page read
+[    4.153764] EXT4-fs (vda1): re-mounted. Opts: block_validity,delalloc,barrier,user_xattr
+Starting Bootlog daemon: bootlogd.
+Populating dev cache
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.conf.all.rp_filter = 1
+hwclock: can't open '/dev/misc/rtc': No such file or directory
+Mon Jan 27 08:00:00 UTC 2014
+hwclock: can't open '/dev/misc/rtc': No such file or directory
+INIT: Entering runlevel: 5
+Configuring network interfaces... ifconfig: SIOCGIFFLAGS: No such device
+Starting rpcbind daemon...rpcbind: cannot create socket for udp6
+rpcbind: cannot create socket for tcp6
+done.
+rpcbind: cannot get uid of '': Success
+creating NFS state directory: done
+starting statd: done
+Starting auto-serial-console: done
+Stopping Bootlog daemon: [    4.689071] OCEAN[1039]: syscall 403
+[    4.689106] Code: 4038e8bd ba39f040 b580bf00 df004667 (b580bd80) 
+[    4.689150] CPU: 0 PID: 1039 Comm: OCEAN Not tainted 4.14.0+ #1
+[    4.689190] Hardware name: V2P-AARCH64 (DT)
+[    4.689221] task: ffffffc07bcb5b00 task.stack: ffffff800a070000
+[    4.689263] PC is at 0x20b66
+[    4.689286] LR is at 0x34115
+[    4.689310] pc : [<0000000000020b66>] lr : [<0000000000034115>] pstate: 60070030
+[    4.689358] sp : 00000000fffefb30
+[    4.689384] x12: 0000000000000193 
+[    4.689413] x11: 0000000000000000 x10: 0000000000000000 
+[    4.689456] x9 : 000000000007ece6 x8 : 000000000007dcaa 
+[    4.689498] x7 : 0000000000000193 x6 : 00000000fffefb60 
+[    4.689541] x5 : 000000000008ea84 x4 : 0000000000000005 
+[    4.689583] x3 : 0000000000000000 x2 : 0000000000000000 
+[    4.689626] x1 : 00000000fffefb60 x0 : 0000000000000005 
+
+bootlogd.
+INIT: no more processes left in this runlevel
+Starting gem5 init... reading run script file.
+Running the workload from home/root
+Lets start the benchmark splash ocean with single process!!!
+[    4.722751] OCEAN[1049]: syscall 403
+[    4.722785] Code: 4038e8bd ba39f040 b580bf00 df004667 (b580bd80) 
+[    4.722829] CPU: 0 PID: 1049 Comm: OCEAN Not tainted 4.14.0+ #1
+[    4.722869] Hardware name: V2P-AARCH64 (DT)
+[    4.722900] task: ffffffc07c77db00 task.stack: ffffff800a080000
+[    4.722942] PC is at 0x20b66
+[    4.722965] LR is at 0x34115
+[    4.722989] pc : [<0000000000020b66>] lr : [<0000000000034115>] pstate: 60070030
+[    4.723037] sp : 00000000fffefb30
+[    4.723063] x12: 0000000000000193 
+[    4.723092] x11: 0000000000000000 x10: 0000000000000000 
+[    4.723135] x9 : 000000000007ece6 x8 : 000000000007dcaa 
+[    4.723178] x7 : 0000000000000193 x6 : 00000000fffefb60 
+[    4.723220] x5 : 000000000008ea84 x4 : 0000000000000005 
+[    4.723263] x3 : 0000000000000000 x2 : 0000000000000000 
+[    4.723305] x1 : 00000000fffefb60 x0 : 0000000000000005 
+
+Ocean simulation with W-cycle multigrid solver
+    Processors                         : 1
+    Grid size                          : 258 x 258
+    Grid resolution (meters)           : 20000.00
+    Time between relaxations (seconds) : 28800
+    Error tolerance                    : 1e-07
+
+
+                       PROCESS STATISTICS
+                  Total          Multigrid         Multigrid
+ Proc             Time             Time            Fraction
+    0                 1                  0             0.000
+
+                       TIMING INFORMATION
+Start time                        :       1390809600
+Initialization finish time        :       1390809600
+Overall finish time               :       1390809601
+Total time with initialization    :                1
+Total time without initialization :                1
+    (excludes first timestep)
+
+
+real	0m1.300s
+user	0m0.596s
+sys	0m0.060s
+Workload completed successfully
+[    9.685245] OCEAN[1052]: syscall 403
+[    9.685279] Code: 4038e8bd ba39f040 b580bf00 df004667 (b580bd80) 
+[    9.685323] CPU: 0 PID: 1052 Comm: OCEAN Not tainted 4.14.0+ #1
+[    9.685363] Hardware name: V2P-AARCH64 (DT)
+[    9.685394] task: ffffffc07c77b400 task.stack: ffffff800a088000
+[    9.685436] PC is at 0x20b66
+[    9.685459] LR is at 0x34115
+[    9.685483] pc : [<0000000000020b66>] lr : [<0000000000034115>] pstate: 60070030
+[    9.685531] sp : 00000000fffefb00
+[    9.685557] x12: 0000000000000193 
+[    9.685586] x11: 0000000000000000 x10: 0000000000000000 
+[    9.685629] x9 : 000000000007ece6 x8 : 000000000007dcaa 
+[    9.685671] x7 : 0000000000000193 x6 : 00000000fffefb30 
+[    9.685714] x5 : 000000000008ea84 x4 : 0000000000000005 
+[    9.685756] x3 : 0000000000000000 x2 : 0000000000000000 
+[    9.685799] x1 : 00000000fffefb30 x0 : 0000000000000005 
+Lets start the benchmark splash ocean with single process!!!
+[    9.724659] OCEAN[1056]: syscall 403
+[    9.724693] Code: 4038e8bd ba39f040 b580bf00 df004667 (b580bd80) 
+[    9.724737] CPU: 0 PID: 1056 Comm: OCEAN Not tainted 4.14.0+ #1
+[    9.724777] Hardware name: V2P-AARCH64 (DT)
+[    9.724808] task: ffffffc07c4f6800 task.stack: ffffff800a0a0000
+[    9.724849] PC is at 0x20b66
+[    9.724873] LR is at 0x34115
+[    9.724896] pc : [<0000000000020b66>] lr : [<0000000000034115>] pstate: 60070030
+[    9.724945] sp : 00000000fffefb00
+[    9.724971] x12: 0000000000000193 
+[    9.724999] x11: 0000000000000000 x10: 0000000000000000 
+[    9.725042] x9 : 000000000007ece6 x8 : 000000000007dcaa 
+[    9.725085] x7 : 0000000000000193 x6 : 00000000fffefb30 
+[    9.725128] x5 : 000000000008ea84 x4 : 0000000000000005 
+[    9.725170] x3 : 0000000000000000 x2 : 0000000000000000 
+[    9.725212] x1 : 00000000fffefb30 x0 : 0000000000000005 
+
+Ocean simulation with W-cycle multigrid solver
+    Processors                         : 2
+    Grid size                          : 258 x 258
+    Grid resolution (meters)           : 20000.00
+    Time between relaxations (seconds) : 28800
+    Error tolerance                    : 1e-07
+
+
+                       PROCESS STATISTICS
+                  Total          Multigrid         Multigrid
+ Proc             Time             Time            Fraction
+    0                 1                  1             1.000
+
+                       TIMING INFORMATION
+Start time                        :       1390809605
+Initialization finish time        :       1390809605
+Overall finish time               :       1390809606
+Total time with initialization    :                1
+Total time without initialization :                1
+    (excludes first timestep)
+
+
+real	0m1.303s
+user	0m0.610s
+sys	0m0.059s
+Workload completed successfully
+[   14.687544] OCEAN[1060]: syscall 403
+[   14.687578] Code: 4038e8bd ba39f040 b580bf00 df004667 (b580bd80) 
+[   14.687622] CPU: 0 PID: 1060 Comm: OCEAN Not tainted 4.14.0+ #1
+[   14.687663] Hardware name: V2P-AARCH64 (DT)
+[   14.687694] task: ffffffc07c77e800 task.stack: ffffff800a0b0000
+[   14.687736] PC is at 0x20b66
+[   14.687759] LR is at 0x34115
+[   14.687783] pc : [<0000000000020b66>] lr : [<0000000000034115>] pstate: 60070030
+[   14.687831] sp : 00000000fffefb00
+[   14.687906] x12: 0000000000000193 
+[   14.687937] x11: 0000000000000000 x10: 0000000000000000 
+[   14.687979] x9 : 000000000007ece6 x8 : 000000000007dcaa 
+[   14.688022] x7 : 0000000000000193 x6 : 00000000fffefb30 
+[   14.688065] x5 : 000000000008ea84 x4 : 0000000000000005 
+[   14.688107] x3 : 0000000000000000 x2 : 0000000000000000 
+[   14.688150] x1 : 00000000fffefb30 x0 : 0000000000000005 
+Lets start the benchmark splash ocean with single process!!!
+[   14.726532] OCEAN[1066]: syscall 403
+[   14.726566] Code: 4038e8bd ba39f040 b580bf00 df004667 (b580bd80) 
+[   14.726610] CPU: 0 PID: 1066 Comm: OCEAN Not tainted 4.14.0+ #1
+[   14.726650] Hardware name: V2P-AARCH64 (DT)
+[   14.726681] task: ffffffc07c7bdb00 task.stack: ffffff800a0d8000
+[   14.726723] PC is at 0x20b66
+[   14.726746] LR is at 0x34115
+[   14.726770] pc : [<0000000000020b66>] lr : [<0000000000034115>] pstate: 60070030
+[   14.726818] sp : 00000000fffefb00
+[   14.726844] x12: 0000000000000193 
+[   14.726873] x11: 0000000000000000 x10: 0000000000000000 
+[   14.726916] x9 : 000000000007ece6 x8 : 000000000007dcaa 
+[   14.726959] x7 : 0000000000000193 x6 : 00000000fffefb30 
+[   14.727002] x5 : 000000000008ea84 x4 : 0000000000000005 
+[   14.727044] x3 : 0000000000000000 x2 : 0000000000000000 
+[   14.727087] x1 : 00000000fffefb30 x0 : 0000000000000005 
+
+Ocean simulation with W-cycle multigrid solver
+    Processors                         : 4
+    Grid size                          : 258 x 258
+    Grid resolution (meters)           : 20000.00
+    Time between relaxations (seconds) : 28800
+    Error tolerance                    : 1e-07
+
+
+                       PROCESS STATISTICS
+                  Total          Multigrid         Multigrid
+ Proc             Time             Time            Fraction
+    0                 1                  1             1.000
+
+                       TIMING INFORMATION
+Start time                        :       1390809610
+Initialization finish time        :       1390809610
+Overall finish time               :       1390809611
+Total time with initialization    :                1
+Total time without initialization :                1
+    (excludes first timestep)
+
+
+real	0m1.357s
+user	0m0.590s
+sys	0m0.105s
+Workload completed successfully
+[   19.689388] OCEAN[1072]: syscall 403
+[   19.689421] Code: 4038e8bd ba39f040 b580bf00 df004667 (b580bd80) 
+[   19.689465] CPU: 0 PID: 1072 Comm: OCEAN Not tainted 4.14.0+ #1
+[   19.689506] Hardware name: V2P-AARCH64 (DT)
+[   19.689537] task: ffffffc07c7bce00 task.stack: ffffff800a0f8000
+[   19.689579] PC is at 0x20b66
+[   19.689602] LR is at 0x34115
+[   19.689626] pc : [<0000000000020b66>] lr : [<0000000000034115>] pstate: 60070030
+[   19.689674] sp : 00000000fffefb00
+[   19.689700] x12: 0000000000000193 
+[   19.689729] x11: 0000000000000000 x10: 0000000000000000 
+[   19.689772] x9 : 000000000007ece6 x8 : 000000000007dcaa 
+[   19.689815] x7 : 0000000000000193 x6 : 00000000fffefb30 
+[   19.689858] x5 : 000000000008ea84 x4 : 0000000000000005 
+[   19.689900] x3 : 0000000000000000 x2 : 0000000000000000 
+[   19.689943] x1 : 00000000fffefb30 x0 : 0000000000000005 
+Lets start the benchmark splash ocean with single process!!!
+[   19.728428] OCEAN[1082]: syscall 403
+[   19.728462] Code: 4038e8bd ba39f040 b580bf00 df004667 (b580bd80) 
+[   19.728506] CPU: 0 PID: 1082 Comm: OCEAN Not tainted 4.14.0+ #1
+[   19.728546] Hardware name: V2P-AARCH64 (DT)
+[   19.728577] task: ffffffc07bcb2700 task.stack: ffffff800a140000
+[   19.728619] PC is at 0x20b66
+[   19.728642] LR is at 0x34115
+[   19.728666] pc : [<0000000000020b66>] lr : [<0000000000034115>] pstate: 60070030
+[   19.728714] sp : 00000000fffefb00
+[   19.728740] x12: 0000000000000193 
+[   19.728769] x11: 0000000000000000 x10: 0000000000000000 
+[   19.728812] x9 : 000000000007ece6 x8 : 000000000007dcaa 
+[   19.728854] x7 : 0000000000000193 x6 : 00000000fffefb30 
+[   19.728897] x5 : 000000000008ea84 x4 : 0000000000000005 
+[   19.728939] x3 : 0000000000000000 x2 : 0000000000000000 
+[   19.728982] x1 : 00000000fffefb30 x0 : 0000000000000005 
+
+Ocean simulation with W-cycle multigrid solver
+    Processors                         : 8
+    Grid size                          : 258 x 258
+    Grid resolution (meters)           : 20000.00
+    Time between relaxations (seconds) : 28800
+    Error tolerance                    : 1e-07
+
+
+                       PROCESS STATISTICS
+                  Total          Multigrid         Multigrid
+ Proc             Time             Time            Fraction
+    0                 1                  0             0.000
+
+                       TIMING INFORMATION
+Start time                        :       1390809615
+Initialization finish time        :       1390809615
+Overall finish time               :       1390809616
+Total time with initialization    :                1
+Total time without initialization :                1
+    (excludes first timestep)
+
+
+real	0m1.463s
+user	0m0.637s
+sys	0m0.114s
+Workload completed successfully
+[   24.691662] OCEAN[1092]: syscall 403
+[   24.691696] Code: 4038e8bd ba39f040 b580bf00 df004667 (b580bd80) 
+[   24.691740] CPU: 0 PID: 1092 Comm: OCEAN Not tainted 4.14.0+ #1
+[   24.691780] Hardware name: V2P-AARCH64 (DT)
+[   24.691812] task: ffffffc07bcb0000 task.stack: ffffff800a180000
+[   24.691853] PC is at 0x20b66
+[   24.691926] LR is at 0x34115
+[   24.691951] pc : [<0000000000020b66>] lr : [<0000000000034115>] pstate: 60070030
+[   24.692000] sp : 00000000fffefb00
+[   24.692025] x12: 0000000000000193 
+[   24.692054] x11: 0000000000000000 x10: 0000000000000000 
+[   24.692097] x9 : 000000000007ece6 x8 : 000000000007dcaa 
+[   24.692140] x7 : 0000000000000193 x6 : 00000000fffefb30 
+[   24.692182] x5 : 000000000008ea84 x4 : 0000000000000005 
+[   24.692225] x3 : 0000000000000000 x2 : 0000000000000000 
+[   24.692267] x1 : 00000000fffefb30 x0 : 0000000000000005 
+Lets start the benchmark splash ocean with single process!!!
+[   24.730247] OCEAN[1110]: syscall 403
+[   24.730281] Code: 4038e8bd ba39f040 b580bf00 df004667 (b580bd80) 
+[   24.730325] CPU: 0 PID: 1110 Comm: OCEAN Not tainted 4.14.0+ #1
+[   24.730365] Hardware name: V2P-AARCH64 (DT)
+[   24.730396] task: ffffffc07c595b00 task.stack: ffffff800a208000
+[   24.730438] PC is at 0x20b66
+[   24.730461] LR is at 0x34115
+[   24.730484] pc : [<0000000000020b66>] lr : [<0000000000034115>] pstate: 60070030
+[   24.730533] sp : 00000000fffefb00
+[   24.730559] x12: 0000000000000193 
+[   24.730588] x11: 0000000000000000 x10: 0000000000000000 
+[   24.730630] x9 : 000000000007ece6 x8 : 000000000007dcaa 
+[   24.730673] x7 : 0000000000000193 x6 : 00000000fffefb30 
+[   24.730716] x5 : 000000000008ea84 x4 : 0000000000000005 
+[   24.730758] x3 : 0000000000000000 x2 : 0000000000000000 
+[   24.730801] x1 : 00000000fffefb30 x0 : 0000000000000005 
+
+Ocean simulation with W-cycle multigrid solver
+    Processors                         : 16
+    Grid size                          : 258 x 258
+    Grid resolution (meters)           : 20000.00
+    Time between relaxations (seconds) : 28800
+    Error tolerance                    : 1e-07
+
+
+                       PROCESS STATISTICS
+                  Total          Multigrid         Multigrid
+ Proc             Time             Time            Fraction
+    0                 1                  0             0.000
+
+                       TIMING INFORMATION
+Start time                        :       1390809620
+Initialization finish time        :       1390809620
+Overall finish time               :       1390809621
+Total time with initialization    :                1
+Total time without initialization :                1
+    (excludes first timestep)
+
+
+real	0m1.694s
+user	0m0.608s
+sys	0m0.260s
+Workload completed successfully

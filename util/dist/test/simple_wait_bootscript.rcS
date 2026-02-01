@@ -1,0 +1,18 @@
+#!/bin/sh
+
+# Indicate the script has started
+echo "Boot script started"
+
+# Create a checkpoint and wait
+echo "Creating checkpoint..."
+m5 checkpoint
+
+# Wait for user interaction to proceed
+echo "Waiting for user interaction..."
+m5 readfile > /dev/null
+
+# Proceed with the rest of the boot script
+echo "Resuming boot script..."
+source /home/root/splash_BARNES.sh
+
+echo "Boot script is running"

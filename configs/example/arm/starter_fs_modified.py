@@ -1,0 +1,317 @@
+import os
+import m5
+from m5.util import addToPath
+from m5.objects import *
+from m5.options import *
+import argparse
+import sys
+
+print(sys.path)
+
+m5.util.addToPath("../..")
+
+from common import SysPaths
+from common import ObjectList
+from common import MemConfig
+from common.cores.arm import O3_ARM_v7a, HPI
+import devices
+
+# Default values for kernel, disk image, and root device
+default_kernel = "vmlinux.arm64"
+default_disk = "linaro-minimal-aarch64.img"
+default_root_device = "/dev/vda1"
+
+cpu_types = {
+    "atomic": (AtomicSimpleCPU, None, None, None),
+    "minor": (MinorCPU, devices.L1I, devices.L1D, devices.L2),
+    "hpi": (HPI.HPI, HPI.HPI_ICache, HPI.HPI_DCache, HPI.HPI_L2),
+    "o3": (
+        O3_ARM_v7a.O3_ARM_v7a_3,
+        O3_ARM_v7a.O3_ARM_v7a_ICache,
+        O3_ARM_v7a.O3_ARM_v7a_DCache,
+        O3_ARM_v7a.O3_ARM_v7aL2,
+    ),
+}
+
+performance_levels = {
+    "high": {"frequency": "2.0GHz", "voltage": "1.2V"},
+    "medium": {"frequency": "1.5GHz", "voltage": "1.0V"},
+    "low": {"frequency": "0.5GHz", "voltage": "0.8V"},
+}
+
+print("Performance levels:", performance_levels)
+
+def create_cow_image(name):
+    image = CowDiskImage()
+    image.child.image_file = SysPaths.disk(name)
+    return image
+
+def create(args):
+    if args.script and not os.path.isfile(args.script):
+        print(f"Error: Bootscript {args.script} does not exist")
+        sys.exit(1)
+
+    cpu_class = cpu_types[args.cpu][0]
+    print(f"Using CPU: {cpu_class}")
+    mem_mode = cpu_class.memory_mode()
+    want_caches = True if mem_mode == "timing" else False
+
+    system = devices.SimpleSystem(
+        want_caches,
+        args.mem_size,
+        mem_mode=mem_mode,
+        workload=ArmFsLinux(object_file=SysPaths.binary(args.kernel)),
+        readfile=args.script,
+    )
+
+    MemConfig.config_mem(args, system)
+
+    system.pci_devices = [
+        PciVirtIO(vio=VirtIOBlock(image=create_cow_image(args.disk_image)))
+    ]
+
+    for dev in system.pci_devices:
+        system.attach_pci(dev)
+
+    system.connect()
+
+    # Get the performance level configuration
+    performance_level = performance_levels[args.performance_level]
+
+    if args.enable_dvfs:
+        # Create and configure DVFSHandler
+        dvfs_handler = DVFSHandler(
+            enable=True,
+            transition_latency="200us",
+            core_ids_to_monitor=[0, 1, 2],
+            sys_clk_domain=system.clk_domain,
+        )
+
+        # Assign the DVFSHandler to the system
+        system.dvfs_handler = dvfs_handler
+
+    # Create and configure CPU cluster
+    system.cpu_cluster = [
+        devices.ArmCpuCluster(
+            system,
+            args.num_cores,
+            performance_level["frequency"],
+            performance_level["voltage"],
+            *cpu_types[args.cpu],
+            tarmac_gen=args.tarmac_gen,
+            tarmac_dest=args.tarmac_dest,
+        )
+    ]
+
+    if args.enable_dvfs:
+        for cluster in system.cpu_cluster:
+            cluster.dvfshandler = system.dvfs_handler
+            print(f"Attached DVFSHandler to CPU cluster: {cluster}")
+
+    system.addCaches(want_caches, last_cache_level=2)
+    system.realview.setupBootLoader(system, SysPaths.binary)
+
+    if args.dtb:
+        system.workload.dtb_filename = args.dtb
+    else:
+        system.workload.dtb_filename = os.path.join(m5.options.outdir, "system.dtb")
+
+    system.generateDtb(system.workload.dtb_filename)
+
+    if args.initrd:
+        system.workload.initrd_filename = args.initrd
+
+    kernel_cmd = [
+        "console=ttyAMA0",
+        "lpj=19988480",
+        "norandmaps",
+        f"root={args.root_device}",
+        "rw",
+        f"mem={args.mem_size}",
+    ]
+
+    system.workload.command_line = " ".join(kernel_cmd)
+
+    if args.with_pmu:
+        for cluster in system.cpu_cluster:
+            interrupt_numbers = [args.pmu_ppi_number] * len(cluster)
+            cluster.addPMUs(interrupt_numbers)
+
+    return system
+
+def run(args):
+    cptdir = m5.options.outdir
+    if args.checkpoint:
+        print(f"Checkpoint directory: {cptdir}")
+    while True:
+        event = m5.simulate()
+        exit_msg = event.getCause()
+        if exit_msg == "checkpoint":
+            print("Dropping checkpoint at tick %d" % m5.curTick())
+            cpt_dir = os.path.join(m5.options.outdir, "cpt.%d" % m5.curTick())
+            m5.checkpoint(os.path.join(cpt_dir))
+            print("Checkpoint done.")
+        else:
+            print(f"{exit_msg} ({event.getCode()}) @ {m5.curTick()}")
+            break
+
+def arm_ppi_arg(int_num: int) -> int:
+    int_num = int(int_num)
+    if 16 <= int_num <= 31:
+        return int_num
+    raise ValueError(f"{int_num} is not a valid Arm PPI number")
+
+def main():
+    parser = argparse.ArgumentParser(epilog=__doc__)
+    parser.add_argument(
+        "--performance-level",
+        type=str,
+        choices=list(performance_levels.keys()),
+        default="high",
+        help="Performance level for DVFS",
+    )
+    parser.add_argument("--dtb", type=str, default=None, help="DTB file to load")
+    parser.add_argument(
+        "--kernel", type=str, default=default_kernel, help="Linux kernel"
+    )
+    parser.add_argument(
+        "--initrd",
+        type=str,
+        default=None,
+        help="initrd/initramfs file to load",
+    )
+    parser.add_argument(
+        "--caches",
+        action="store_true",
+        default=False,
+        help="Instantiate caches",
+    )
+    parser.add_argument(
+        "--disk-image",
+        type=str,
+        default=default_disk,
+        help="Disk to instantiate",
+    )
+    parser.add_argument(
+        "--root-device",
+        type=str,
+        default=default_root_device,
+        help=f"OS device name for root partition (default: {default_root_device})",
+    )
+    parser.add_argument("--script", type=str, default="", help="Linux bootscript")
+    parser.add_argument(
+        "--cpu",
+        type=str,
+        choices=list(cpu_types.keys()),
+        default="minor",
+        help="CPU model to use",
+    )
+    parser.add_argument("--cpu-freq", type=str, default="4GHz")
+    parser.add_argument("--num-cores", type=int, default=1, help="Number of CPU cores")
+    parser.add_argument(
+        "--mem-type",
+        default="DDR3_1600_8x8",
+        choices=ObjectList.mem_list.get_names(),
+        help="type of memory to use",
+    )
+    parser.add_argument(
+        "--mem-channels", type=int, default=1, help="number of memory channels"
+    )
+    parser.add_argument(
+        "--mem-ranks",
+        type=int,
+        default=None,
+        help="number of memory ranks per channel",
+    )
+    parser.add_argument(
+        "--mem-size",
+        action="store",
+        type=str,
+        default="2GB",
+        help="Specify the physical memory size",
+    )
+    parser.add_argument(
+        "--tarmac-gen",
+        action="store_true",
+        help="Write a Tarmac trace.",
+    )
+    parser.add_argument(
+        "--tarmac-dest",
+        choices=TarmacDump.vals,
+        default="stdoutput",
+        help="Destination for the Tarmac trace output. [Default: stdoutput]",
+    )
+    parser.add_argument(
+        "--with-pmu",
+        action="store_true",
+        help="Add a PMU to each core in the cluster.",
+    )
+    parser.add_argument(
+        "--pmu-ppi-number",
+        type=arm_ppi_arg,
+        default=23,
+        help="The number of the PPI to use to connect each PMU to its core. "
+        "Must be an integer and a valid PPI number (16 <= int_num <= 31).",
+    )
+    parser.add_argument("--checkpoint", action="store_true")
+    parser.add_argument("--restore", type=str, default=None)
+    parser.add_argument(
+        "--ultra-mode", action="store_true", help="Enable ultra performance mode"
+    )
+    parser.add_argument("--enable-dvfs", action="store_true", help="Enable DVFS")
+
+    args = parser.parse_args()
+
+    root = Root(full_system=True)
+    system = create(args)
+    root.system = system
+
+    # Instantiate the system
+    if args.restore is not None:
+        m5.instantiate(args.restore)
+    else:
+        m5.instantiate()
+
+    if args.enable_dvfs and hasattr(system, 'dvfs_handler'):
+        system.dvfs_handler.enable = True
+        print("currentPerf_level:", system.dvfs_handler.currentPerf_level)
+
+        try:
+            dvfs_handler = system.dvfs_handler
+            print("DVFSHandler attributes:", dir(dvfs_handler))
+
+            if hasattr(dvfs_handler, "setPerformanceLevels"):
+                print("Setting performance levels...")
+                dvfs_handler.setPerformanceLevels(["low:0.5GHz:0.8V", "medium:1.5GHz:1.0V", "high:2GHz:1.2V"])
+                print("Performance levels set successfully.")
+            else:
+                print("DVFSHandler doesn't have a setPerformanceLevels method.")
+
+            if hasattr(dvfs_handler, "setCoreIdsToMonitor"):
+                # core_ids_to_monitor = [0, 1, 2]  # Adjust this list based on the number of cores you want to monitor
+                print(f"Setting core IDs to monitor: {core_ids_to_monitor}")
+                dvfs_handler.setCoreIdsToMonitor(core_ids_to_monitor)
+                print("Core IDs set successfully.")
+            else:
+                print("DVFSHandler doesn't have a setCoreIdsToMonitor method.")
+
+            if hasattr(dvfs_handler, "monitorWorkload"):
+                print("Starting workload monitoring for each core...")
+                for core_id in core_ids_to_monitor:
+                    workload_name = f"core_{core_id}_workload"
+                    dvfs_handler.monitorWorkload(core_id, workload_name)
+                    print(f"Monitoring started for {workload_name} on core {core_id}")
+            else:
+                print("DVFSHandler doesn't have a monitorWorkload method.")
+
+        except AttributeError as e:
+            print(f"Error accessing DVFSHandler: {e}")
+            print("System attributes:", dir(system))
+        except Exception as e:
+            print(f"Unexpected error: {e}")
+
+    # Run the simulation
+    run(args)
+
+if __name__ == "__m5_main__":
+    main()

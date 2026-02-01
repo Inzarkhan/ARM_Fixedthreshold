@@ -1,0 +1,34 @@
+warn: The `get_runtime_isa` function is deprecated. Please migrate away from using this function.
+Warn: Specifying CPU clock for the DVFS model does nothing
+Warn: Specifying CPU clock for the DVFS model does nothing
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/sim/kernel_workload.cc:46: info: kernel located at: /home/said/GEM5/ARM/gem5/fs_images/binaries/vmlinux.vexpress_gem5_v1_64
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+system.vncserver: Listening for connections on port 5900
+system.terminal: Listening for connections on port 3456
+system.realview.uart1.device: Listening for connections on port 3457
+system.realview.uart2.device: Listening for connections on port 3458
+system.realview.uart3.device: Listening for connections on port 3459
+system.remote_gdb: Listening for connections on port 7000
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+src/arch/arm/fs_workload.cc:121: info: Using bootloader at address 0x10
+src/arch/arm/fs_workload.cc:139: info: Using kernel entry physical address at 0x80080000
+src/arch/arm/linux/fs_workload.cc:111: info: Loading DTB file: /home/said/GEM5/ARM/gem5/fs_images/binaries/armv8_gem5_v1_big_little_2_2.dtb at address 0x88000000
+src/sim/simulate.cc:194: info: Entering event queue @ 0.  Starting simulation...
+src/dev/arm/rv_ctrl.cc:176: warn: SCReg: Access to unknown device dcc0:site0:pos0:fn7:dev0
+src/arch/arm/pmu.cc:296: warn: Not doing anything for write to miscreg pmuserenr_el0
+src/arch/arm/pmu.cc:296: warn: Not doing anything for write to miscreg pmuserenr_el0
+src/arch/arm/pmu.cc:296: warn: Not doing anything for write to miscreg pmuserenr_el0
+src/arch/arm/pmu.cc:296: warn: Not doing anything for write to miscreg pmuserenr_el0
+src/dev/arm/rv_ctrl.cc:122: warn: Tried to read RealView I/O at offset 0x60 that doesn't exist
+src/dev/arm/rv_ctrl.cc:122: warn: Tried to read RealView I/O at offset 0x48 that doesn't exist
+src/dev/arm/rv_ctrl.cc:198: warn: Tried to write RVIO at offset 0xa8 (data 0) that doesn't exist
+src/dev/arm/rv_ctrl.cc:198: warn: Tried to write RVIO at offset 0xa8 (data 0) that doesn't exist
+src/dev/arm/rv_ctrl.cc:198: warn: Tried to write RVIO at offset 0xa8 (data 0) that doesn't exist
+src/dev/arm/rv_ctrl.cc:198: warn: Tried to write RVIO at offset 0xa8 (data 0) that doesn't exist
+src/dev/arm/rv_ctrl.cc:122: warn: Tried to read RealView I/O at offset 0x8 that doesn't exist
+src/dev/arm/rv_ctrl.cc:122: warn: Tried to read RealView I/O at offset 0x48 that doesn't exist
+src/dev/virtio/block.cc:158: warn: Unsupported IO request: 8
+src/dev/virtio/block.cc:158: warn: Unsupported IO request: 8
